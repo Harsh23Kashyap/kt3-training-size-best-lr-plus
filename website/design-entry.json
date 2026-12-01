@@ -1,0 +1,9 @@
+{
+ "slug": "study-070",
+ "institution": "Carnegie Mellon University",
+ "area": "educational data mining: knowledge tracing on student response logs",
+ "accent": "#b47674",
+ "type_pairing": "Avenir Next Condensed headings and labels / PT Serif text / PT Mono figures and counts (system stacks)",
+ "archetype": "answer-sheet split: question, paper result and our finding beside one saved setting's scored strip, then the paper half beside our half under setting-named headings, then a setting bench with bubble-marked setting list, evidence sheet, compare picker, step-through and export, one four-mark gain chart with intervals, then closed disclosures",
+ "signature": "answer bubble: every choice the visitor marks, and the top-scoring model in each setting, is a printed dropout-red bubble filled in graphite, as on a TOEIC answer sheet"
+}

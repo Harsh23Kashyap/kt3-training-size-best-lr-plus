@@ -1,0 +1,14 @@
+# Structural numbers on the site that are not findings.
+# Citation year and arXiv identifier of the paper (JEDM 2022, arXiv 2109.01753v2).
+2022
+2109
+# License versions: CC BY-NC 4.0 (EdNet) and CC BY 4.0 (Unslop).
+4.0
+# Gain chart axis ticks in AUC points, drawn inside the SVG.
+1.5
+2.0
+# Step-through counters ("Step 1 of 4").
+1
+2
+3
+4

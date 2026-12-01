@@ -1,0 +1,52 @@
+{
+ "label": "actual local execution (development slice, before the seal)",
+ "students": {
+  "dev_train": 2000,
+  "dev_test": 1000
+ },
+ "rows": {
+  "dev_train": 241686,
+  "dev_test": 136371
+ },
+ "files_read": 7063,
+ "training_correct_rate": 0.6743336395157353,
+ "fits": {
+  "best_lr": {
+   "columns": 19049,
+   "seconds": 23.9,
+   "auc": 0.7046115360354059,
+   "acc": 0.6958297585263729
+  },
+  "best_lr_plus": {
+   "columns": 23404,
+   "seconds": 80.3,
+   "auc": 0.7191427096309961,
+   "acc": 0.7020994199646552
+  },
+  "compact_plus": {
+   "columns": 19068,
+   "seconds": 30.5,
+   "auc": 0.7229893104740684,
+   "acc": 0.7046292833520323
+  }
+ },
+ "gap_full_points": 1.4531173595590197,
+ "gap_compact_points": 1.8377774438662509,
+ "bootstrap": {
+  "replicates": 500,
+  "seed": 20261201,
+  "gap_full_ci95_points": [
+   1.075303956618403,
+   1.86719936356467
+  ],
+  "se_gap_full_points": 0.20979341428473985
+ },
+ "power": {
+  "eval_test_students": 3000,
+  "se_gap_projected_points": 0.12112428421150523,
+  "se_delta_gap_conservative_points": 0.17129560546464406,
+  "mde_delta_gap_80pct_points": 0.4796276953010034
+ },
+ "seconds_total": 268.9,
+ "seconds_bootstrap": 69.9
+}

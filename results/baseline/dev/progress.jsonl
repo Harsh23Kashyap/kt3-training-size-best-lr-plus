@@ -1,0 +1,5 @@
+{"time": "2026-12-01T19:42:45+0530", "step": "loaded", "files_read": 7063, "seconds": 14.4, "rows": {"dev_train": 241686, "dev_test": 136371}}
+{"time": "2026-12-01T19:43:35+0530", "step": "features", "seconds": 49.8}
+{"time": "2026-12-01T19:43:59+0530", "step": "fit", "model": "best_lr", "columns": 19049, "seconds": 23.9, "auc": 0.7046115360354059, "acc": 0.6958297585263729}
+{"time": "2026-12-01T19:45:19+0530", "step": "fit", "model": "best_lr_plus", "columns": 23404, "seconds": 80.3, "auc": 0.7191427096309961, "acc": 0.7020994199646552}
+{"time": "2026-12-01T19:45:50+0530", "step": "fit", "model": "compact_plus", "columns": 19068, "seconds": 30.5, "auc": 0.7229893104740684, "acc": 0.7046292833520323}

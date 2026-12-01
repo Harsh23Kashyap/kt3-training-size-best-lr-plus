@@ -1,0 +1,154 @@
+{
+ "pairs": [
+  {
+   "name": "light text on paper",
+   "fg": "#2a2a2e",
+   "bg": "#fbfaf6",
+   "kind": "text"
+  },
+  {
+   "name": "light text on sheet",
+   "fg": "#2a2a2e",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light secondary on paper",
+   "fg": "#4b4c53",
+   "bg": "#fbfaf6",
+   "kind": "text"
+  },
+  {
+   "name": "light secondary on sheet",
+   "fg": "#4b4c53",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light muted on paper",
+   "fg": "#5f6068",
+   "bg": "#fbfaf6",
+   "kind": "text"
+  },
+  {
+   "name": "light muted on sheet",
+   "fg": "#5f6068",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light ink text on sheet",
+   "fg": "#8a3e3b",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light ink text on paper",
+   "fg": "#8a3e3b",
+   "bg": "#fbfaf6",
+   "kind": "text"
+  },
+  {
+   "name": "light dropout rules and bubbles on sheet",
+   "fg": "#b47674",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light dropout rules on paper",
+   "fg": "#b47674",
+   "bg": "#fbfaf6",
+   "kind": "ui"
+  },
+  {
+   "name": "light graphite marks on sheet",
+   "fg": "#2a2a2e",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light focus ring on paper",
+   "fg": "#2a2a2e",
+   "bg": "#fbfaf6",
+   "kind": "ui"
+  },
+  {
+   "name": "light button text on graphite",
+   "fg": "#ffffff",
+   "bg": "#2a2a2e",
+   "kind": "text"
+  },
+  {
+   "name": "dark text on board",
+   "fg": "#ecebe6",
+   "bg": "#1c1c1f",
+   "kind": "text"
+  },
+  {
+   "name": "dark text on sheet",
+   "fg": "#ecebe6",
+   "bg": "#26262a",
+   "kind": "text"
+  },
+  {
+   "name": "dark secondary on board",
+   "fg": "#c6c5bf",
+   "bg": "#1c1c1f",
+   "kind": "text"
+  },
+  {
+   "name": "dark secondary on sheet",
+   "fg": "#c6c5bf",
+   "bg": "#26262a",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted on board",
+   "fg": "#a9a8a2",
+   "bg": "#1c1c1f",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted on sheet",
+   "fg": "#a9a8a2",
+   "bg": "#26262a",
+   "kind": "text"
+  },
+  {
+   "name": "dark ink text on sheet",
+   "fg": "#e8b4b0",
+   "bg": "#26262a",
+   "kind": "text"
+  },
+  {
+   "name": "dark ink text on board",
+   "fg": "#e8b4b0",
+   "bg": "#1c1c1f",
+   "kind": "text"
+  },
+  {
+   "name": "dark dropout rules on sheet",
+   "fg": "#c98e8b",
+   "bg": "#26262a",
+   "kind": "ui"
+  },
+  {
+   "name": "dark dropout rules on board",
+   "fg": "#c98e8b",
+   "bg": "#1c1c1f",
+   "kind": "ui"
+  },
+  {
+   "name": "dark paper marks on sheet",
+   "fg": "#ecebe6",
+   "bg": "#26262a",
+   "kind": "ui"
+  },
+  {
+   "name": "dark button text on paper",
+   "fg": "#1c1c1f",
+   "bg": "#ecebe6",
+   "kind": "text"
+  }
+ ]
+}

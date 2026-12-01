@@ -1,0 +1,226 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Trained on 8,000 students instead of 1,000, Best-LR+ gained 0.81 more AUC points over Best-LR on EdNet KT3 (95% interval 0.74 to 0.89, 6,000 test students, 767,879 test responses).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/main/extension.json#/endpoints_points/delta_gap_full",
+    "results/extension/main/extension.json#/ci95_points/delta_gap_full",
+    "results/extension/main/extension.json#/students/eval_test",
+    "results/extension/main/extension.json#/test_rows",
+    "results/extension-decision-main.json#/tests/H1/verdict"
+   ],
+   "display_values": ["8,000", "1,000", "0.81", "95", "0.74", "0.89", "6,000", "767,879"]
+  },
+  {
+   "id": "C2",
+   "text": "The gap between the two models was 0.71 AUC points (0.58 to 0.85) with 1,000 training students and 1.53 points (1.40 to 1.66) with 8,000.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/main/extension.json#/endpoints_points/gap_full_small",
+    "results/extension/main/extension.json#/ci95_points/gap_full_small",
+    "results/extension/main/extension.json#/endpoints_points/gap_full_large",
+    "results/extension/main/extension.json#/ci95_points/gap_full_large"
+   ],
+   "display_values": ["0.71", "0.58", "0.85", "1,000", "1.53", "1.40", "1.66", "8,000"]
+  },
+  {
+   "id": "C3",
+   "text": "Best-LR, the paper's reference model, scored 69.85 AUC with 1,000 training students and 72.42 with 8,000; Best-LR+ scored 70.57 and 73.94.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/main/extension.json#/fits/best_lr@1000/auc",
+    "results/extension/main/extension.json#/fits/best_lr@8000/auc",
+    "results/extension/main/extension.json#/fits/best_lr_plus@1000/auc",
+    "results/extension/main/extension.json#/fits/best_lr_plus@8000/auc"
+   ],
+   "display_values": ["69.85", "1,000", "72.42", "8,000", "70.57", "73.94"]
+  },
+  {
+   "id": "C4",
+   "text": "Best-LR+ beat Best-LR at both sizes, and the two models gave different calls at the 0.5 threshold on 78,987 test responses at 1,000 and 59,886 at 8,000, above the 5,000 floor.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-decision-main.json#/paper_ordering_best_lr_plus_above_best_lr",
+    "results/extension/main/extension.json#/discordant_rows",
+    "PROTOCOL.md"
+   ],
+   "display_values": ["0.5", "78,987", "1,000", "59,886", "8,000", "5,000"]
+  },
+  {
+   "id": "C5",
+   "text": "A compact Best-LR+ with 19 extra columns kept its gain: 1.51 AUC points (1.39 to 1.64) at 1,000 training students and 1.48 (1.34 to 1.61) at 8,000.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/main/extension.json#/endpoints_points/gap_compact_small",
+    "results/extension/main/extension.json#/ci95_points/gap_compact_small",
+    "results/extension/main/extension.json#/endpoints_points/gap_compact_large",
+    "results/extension/main/extension.json#/ci95_points/gap_compact_large",
+    "PROTOCOL.md"
+   ],
+   "display_values": ["19", "1.51", "1.39", "1.64", "1,000", "1.48", "1.34", "1.61", "8,000"]
+  },
+  {
+   "id": "C6",
+   "text": "From 8,000 down to 1,000 training students, full Best-LR+ lost 0.85 more AUC points of its gain than the compact variant (95% interval 0.80 to 0.90).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/main/extension.json#/endpoints_points/mechanism_contrast",
+    "results/extension/main/extension.json#/ci95_points/mechanism_contrast",
+    "results/extension-decision-main.json#/tests/H2/verdict"
+   ],
+   "display_values": ["8,000", "1,000", "0.85", "95", "0.80", "0.90"]
+  },
+  {
+   "id": "C7",
+   "text": "Compact Best-LR+ scored 71.36 AUC at 1,000 training students, 0.80 points above full Best-LR+, and 73.89 at 8,000, 0.05 points below it.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/main/extension.json#/fits/compact_plus@1000/auc",
+    "results/extension/main/extension.json#/fits/compact_plus@8000/auc",
+    "results/extension/main/extension.json#/fits/best_lr_plus@1000/auc",
+    "results/extension/main/extension.json#/fits/best_lr_plus@8000/auc"
+   ],
+   "display_values": ["71.36", "1,000", "0.80", "73.89", "8,000", "0.05"]
+  },
+  {
+   "id": "C8",
+   "text": "Before the protocol was sealed, compact Best-LR+ had already been seen beating full Best-LR+ by 0.38 points at 2,000 development training students, so H2 is weaker evidence than H1.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/exposure-ledger.md",
+    "BASELINE_FIDELITY.md",
+    "results/baseline/dev/dev-baseline.json"
+   ],
+   "display_values": ["0.38", "2,000"]
+  },
+  {
+   "id": "C9",
+   "text": "Under the sealed decision rule both hypotheses are supported: the gain grows with training size (H1), and the full feature set loses more of its gain than the compact one (H2).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-decision-main.json#/tests/H1/verdict",
+    "results/extension-decision-main.json#/tests/H2/verdict",
+    "results/extension-decision-rerun.json#/tests"
+   ],
+   "display_values": []
+  },
+  {
+   "id": "C10",
+   "text": "The 95% interval half-width of the primary endpoint was 0.07 points, inside the sealed 0.25-point precision floor.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/main/extension.json#/ci95_points/delta_gap_full",
+    "PROTOCOL.md"
+   ],
+   "display_values": ["95", "0.07", "0.25"]
+  },
+  {
+   "id": "C11",
+   "text": "Table 5 of the paper reports 72.94 AUC for Best-LR and 74.65 for Best-LR+ on full EdNet KT3, a gap of 1.71 points, from 5-fold cross-validation over 297,915 students; the released per-fold metrics replay those means over 5 of 5 folds.",
+   "label": "released-output replay",
+   "evidence": [
+    "BASELINE_FIDELITY.md",
+    "SELECTION.md"
+   ],
+   "display_values": ["5", "72.94", "74.65", "1.71", "297,915"]
+  },
+  {
+   "id": "C12",
+   "text": "The training sizes of 1,000 and 8,000 students are 0.42% and 3.4% of a full-data training fold of 238,332 students, with one cohort draw and liblinear at C = 1.0, untuned.",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md",
+    "results/freeze.json"
+   ],
+   "display_values": ["1,000", "8,000", "0.42", "3.4", "238,332", "1.0"]
+  },
+  {
+   "id": "C13",
+   "text": "The intervals cover test-student sampling only, not variation between training draws.",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md",
+    "results/freeze.json"
+   ],
+   "display_values": []
+  },
+  {
+   "id": "C14",
+   "text": "A separately implemented local validation passed 100 of 100 checks and rejected 8 of 8 planted corruptions for each run; its interval bounds replay the run's own bootstrap draw, so they are not an independent Monte Carlo check.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/passed",
+    "results/extension-validation.json#/checks",
+    "results/extension-validation.json#/corruption_tests",
+    "results/extension-rerun-validation.json#/passed"
+   ],
+   "display_values": ["100", "8"]
+  },
+  {
+   "id": "C15",
+   "text": "A clean rerun on the same machine and locked environment matched 51 of 51 compared fields with 0 differences and bit-identical predictions; it shows the run is deterministic, not that it survives a fresh environment build.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/matched",
+    "results/rerun.json#/differences",
+    "results/rerun.json#/information/prediction_max_abs_difference"
+   ],
+   "display_values": ["51", "0"]
+  },
+  {
+   "id": "C16",
+   "text": "The original code has no license, so the features were reimplemented with scikit-learn and were not compared row by row with the released code.",
+   "label": "unrun",
+   "evidence": [
+    "PROTOCOL.md",
+    "SELECTION.md"
+   ],
+   "display_values": []
+  },
+  {
+   "id": "C17",
+   "text": "On a development slice of 2,000 training and 1,000 test students, Best-LR scored 70.46 AUC and Best-LR+ 71.91, a gap of 1.45 points (1.08 to 1.87); that run used code that differs from the sealed code in four places.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/baseline/dev/dev-baseline.json",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": ["2,000", "1,000", "70.46", "71.91", "1.45", "1.08", "1.87"]
+  },
+  {
+   "id": "C18",
+   "text": "One run took 2,280.9 seconds, about 38 minutes, on a shared laptop CPU, against about 20 minutes projected.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/main/extension.json#/seconds_total",
+    "PROTOCOL.md"
+   ],
+   "display_values": ["2,280.9", "38", "20"]
+  },
+  {
+   "id": "C19",
+   "text": "Accuracy at the 0.5 threshold was 69.08% for Best-LR and 69.31% for Best-LR+ at 1,000 training students, and 70.19% and 71.10% at 8,000.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/main/extension.json#/fits/best_lr@1000/acc",
+    "results/extension/main/extension.json#/fits/best_lr_plus@1000/acc",
+    "results/extension/main/extension.json#/fits/best_lr@8000/acc",
+    "results/extension/main/extension.json#/fits/best_lr_plus@8000/acc"
+   ],
+   "display_values": ["0.5", "69.08", "69.31", "1,000", "70.19", "71.10", "8,000"]
+  },
+  {
+   "id": "C20",
+   "text": "The 8,000-student gap of 1.53 points is 0.18 points smaller than the paper's 1.71, from a different setup: one split instead of 5 folds, 3.4% of a full training fold, and reimplemented features.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/main/extension.json#/endpoints_points/gap_full_large",
+    "BASELINE_FIDELITY.md",
+    "PROTOCOL.md"
+   ],
+   "display_values": ["8,000", "1.53", "0.18", "1.71", "5", "3.4"]
+  }
+ ]
+}

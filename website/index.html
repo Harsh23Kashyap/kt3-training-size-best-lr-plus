@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Does the Best-LR+ gain hold with fewer training students? An independent EdNet KT3 study</title>
+  <meta name="description" content="An independent study of Best-LR+ against Best-LR on EdNet KT3 at two training sizes, with the paper's full-data result beside ours and a setting bench that exports a checked case sheet.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p>An independent study of Schmucker, Wang, Hu and Mitchell (JEDM 2022)</p>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="question">
+      <div class="hero-text">
+        <h1 id="question">Does the Best-LR+ gain hold with fewer training students?</h1>
+        <p class="lead"><span class="who">The paper:</span> on full EdNet KT3, Best-LR+ scored 74.65 AUC against 72.94 for Best-LR, a gap of 1.71 points over 297,915 students (Table 5).</p>
+        <p class="lead"><span class="who">Our study:</span> with 8,000 training students instead of 1,000, Best-LR+ gained 0.81 more AUC points over Best-LR (95% interval 0.74 to 0.89) on the same 6,000 test students.</p>
+        <p class="lead"><span class="who">Control:</span> Best-LR scored 69.85 AUC at 1,000 and 72.42 at 8,000 training students; Best-LR+ beat it at both.</p>
+        <p><a class="action" href="#bench">Compare the settings</a></p>
+      </div>
+      <figure class="sheet strip" aria-labelledby="strip-title">
+        <figcaption>
+          <h2 id="strip-title" class="strip-title">Saved setting: 1,000 training students</h2>
+          <p class="strip-note">Test AUC, 6,000 test students; the filled bubble is the top score</p>
+        </figcaption>
+        <ol class="score-rows">
+          <li><span class="bubble" aria-hidden="true"></span><span class="model">Best-LR</span><span class="fig">69.85</span></li>
+          <li><span class="bubble" aria-hidden="true"></span><span class="model">Best-LR+</span><span class="fig">70.57</span></li>
+          <li><span class="bubble filled" aria-hidden="true"></span><span class="model">Compact Best-LR+ <span class="tag">top score</span></span><span class="fig">71.36</span></li>
+        </ol>
+      </figure>
+    </section>
+
+    <div class="halves">
+      <article class="sheet half" aria-labelledby="paper-half">
+        <h2 id="paper-half">The paper, full EdNet KT3</h2>
+        <h3>What it set out to do</h3>
+        <p>Predict whether a student answers the next question correctly, and beat Best-LR by adding features, on logs such as EdNet KT3 (TOEIC English practice).</p>
+        <h3>Method in plain terms</h3>
+        <p>Best-LR: logistic regression over the question, its skills and a student's past right and wrong answers, overall and per skill. Best-LR+ adds time-window counts, a smoothed average, the last few answers and two learner-model terms (R-PFA, PPE). Scored by AUC on held-out students.</p>
+        <h3>Replay of Table 5, full data</h3>
+        <p>The released per-fold metrics replay the Table 5 means over 5 of 5 folds.</p>
+        <h3>Reimplemented, 2,000 development students</h3>
+        <p>Rebuilt from the paper, as the code has no license: a gap of 1.45 points (1.08 to 1.87) on 1,000 test students, from code that differs from the sealed code in four places.</p>
+        <h3>Our 8,000 students against full data</h3>
+        <p>Our gap of 1.53 points is 0.18 below the paper's 1.71, from another setup: one split, not 5 folds, 3.4% of a training fold, reimplemented features.</p>
+      </article>
+
+      <article class="sheet half" aria-labelledby="our-half">
+        <h2 id="our-half">Our study, 1,000 and 8,000 training students</h2>
+        <p>One test set of 6,000 students for every fit; liblinear at C = 1.0, untuned.</p>
+        <h3>At 1,000 training students</h3>
+        <p>Best-LR+ led Best-LR by 0.71 AUC points (0.58 to 0.85). Compact Best-LR+, 19 extra columns, led by 1.51 (1.39 to 1.64).</p>
+        <h3>At 8,000 training students</h3>
+        <p>Best-LR+ led by 1.53 (1.40 to 1.66); compact by 1.48 (1.34 to 1.61).</p>
+        <h3>From 1,000 to 8,000 students</h3>
+        <p>H1 supported: the gap grew by 0.81 points (0.74 to 0.89). H2 supported: full Best-LR+ lost 0.85 more of its gain than compact (0.80 to 0.90).</p>
+        <h3>Before the seal, 2,000 development students</h3>
+        <p>Compact already led full Best-LR+ by 0.38 points there, so H2 is weaker evidence than H1.</p>
+      </article>
+    </div>
+
+    <section id="bench" class="bench" aria-labelledby="bench-title">
+      <h2 id="bench-title">Setting bench</h2>
+      <p class="bench-intro">Pick a setting, compare it, download a case sheet the bundled checker accepts.</p>
+      <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+      <div id="error" class="sheet error" hidden>
+        <p>The saved results could not be loaded, so the bench is empty. The text above does not depend on them.</p>
+        <button id="retry" type="button">Retry</button>
+      </div>
+      <div id="app" hidden></div>
+    </section>
+
+    <section class="more" aria-labelledby="more-title">
+      <h2 id="more-title">Details</h2>
+      <details>
+        <summary>What the application does</summary>
+        <p>The bench loads the validated results as one data file. Pick a training size to read its evidence sheet, then compare it with the other size, the paper's full-data result or the clean rerun of the same setting. The download is a case sheet with the package version, the data file's sha256 and the claim ids behind every value. The checker in website/tools/check_export.py accepts a sheet only when every value equals the data file and the cited claims.</p>
+      </details>
+      <details>
+        <summary>The extension and its protocol</summary>
+        <p>H1: the Best-LR+ minus Best-LR gap is larger at 8,000 than at 1,000 training students. H2: full Best-LR+ loses more of that gap than a compact variant with 19 extra columns. Both were written down and sealed before the evaluation students were loaded. The primary interval's half-width came out at 0.07 points, inside the sealed 0.25-point precision floor. The decision rule needed the interval to sit above 0 and the precision to stay within the 0.25-point floor, and the two models had to disagree at the 0.5 threshold on at least 5,000 test responses at each size: 78,987 at 1,000 and 59,886 at 8,000.</p>
+      </details>
+      <details>
+        <summary>The reproduction</summary>
+        <p>The paper's released per-fold test metrics replay its Table 5 means over 5 of 5 folds. The features were reimplemented with scikit-learn because the original code has no license, and they were not compared row by row with the released code.</p>
+      </details>
+      <details>
+        <summary>Methods and limits</summary>
+        <p>The training sizes of 1,000 and 8,000 students are 0.42% and 3.4% of a full-data training fold of 238,332 students, with one cohort draw and liblinear at C = 1.0, untuned. A penalty tuned for the smaller size could recover much of the lost gain; that was not tried. The intervals cover test-student sampling only, not variation between training draws. Accuracy at the 0.5 threshold was 69.08% for Best-LR and 69.31% for Best-LR+ at 1,000 training students, and 70.19% and 71.10% at 8,000. One run took 2,280.9 seconds, about 38 minutes, on a shared laptop CPU, against about 20 minutes projected.</p>
+      </details>
+      <details>
+        <summary>Evidence and labels</summary>
+        <p>A separately implemented local validation passed 100 of 100 checks and rejected 8 of 8 planted corruptions for each run. Its interval bounds replay the run's own bootstrap draw, so they are not an independent Monte Carlo check. A clean rerun on the same machine and locked environment matched 51 of 51 compared fields with 0 differences and bit-identical predictions: it shows the run is deterministic, not that it survives a fresh environment build. The evidence sheet in the bench gives the file and field behind each figure.</p>
+      </details>
+      <details>
+        <summary>Sources and licenses</summary>
+        <ul>
+          <li>Paper: Schmucker, Wang, Hu and Mitchell, Assessing the Performance of Online Students: New Data, New Approaches, Improved Accuracy, JEDM 2022, <a href="https://arxiv.org/abs/2109.01753v2">arXiv preprint</a>.</li>
+          <li>Code: <a href="https://github.com/rschmucker/Large-Scale-Knowledge-Tracing">the authors' repository</a> has no license file, so none of it is copied here; the method was reimplemented.</li>
+          <li>Data: <a href="https://github.com/riiid/ednet">EdNet</a> KT3, CC BY-NC 4.0, for research purposes. No student records are shown on this page.</li>
+          <li>Design review: the Unslop signs list by Damir Sokolovsky, CC BY 4.0.</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of the JEDM 2022 paper by Schmucker, Wang, Hu and Mitchell; not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

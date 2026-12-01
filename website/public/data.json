@@ -1,0 +1,488 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Trained on 8,000 students instead of 1,000, Best-LR+ gained 0.81 more AUC points over Best-LR on EdNet KT3 (95% interval 0.74 to 0.89, 6,000 test students, 767,879 test responses).",
+   "display_values": [
+    "8,000",
+    "1,000",
+    "0.81",
+    "95",
+    "0.74",
+    "0.89",
+    "6,000",
+    "767,879"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The gap between the two models was 0.71 AUC points (0.58 to 0.85) with 1,000 training students and 1.53 points (1.40 to 1.66) with 8,000.",
+   "display_values": [
+    "0.71",
+    "0.58",
+    "0.85",
+    "1,000",
+    "1.53",
+    "1.40",
+    "1.66",
+    "8,000"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Best-LR, the paper's reference model, scored 69.85 AUC with 1,000 training students and 72.42 with 8,000; Best-LR+ scored 70.57 and 73.94.",
+   "display_values": [
+    "69.85",
+    "1,000",
+    "72.42",
+    "8,000",
+    "70.57",
+    "73.94"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Best-LR+ beat Best-LR at both sizes, and the two models gave different calls at the 0.5 threshold on 78,987 test responses at 1,000 and 59,886 at 8,000, above the 5,000 floor.",
+   "display_values": [
+    "0.5",
+    "78,987",
+    "1,000",
+    "59,886",
+    "8,000",
+    "5,000"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "A compact Best-LR+ with 19 extra columns kept its gain: 1.51 AUC points (1.39 to 1.64) at 1,000 training students and 1.48 (1.34 to 1.61) at 8,000.",
+   "display_values": [
+    "19",
+    "1.51",
+    "1.39",
+    "1.64",
+    "1,000",
+    "1.48",
+    "1.34",
+    "1.61",
+    "8,000"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "From 8,000 down to 1,000 training students, full Best-LR+ lost 0.85 more AUC points of its gain than the compact variant (95% interval 0.80 to 0.90).",
+   "display_values": [
+    "8,000",
+    "1,000",
+    "0.85",
+    "95",
+    "0.80",
+    "0.90"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "Compact Best-LR+ scored 71.36 AUC at 1,000 training students, 0.80 points above full Best-LR+, and 73.89 at 8,000, 0.05 points below it.",
+   "display_values": [
+    "71.36",
+    "1,000",
+    "0.80",
+    "73.89",
+    "8,000",
+    "0.05"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "Before the protocol was sealed, compact Best-LR+ had already been seen beating full Best-LR+ by 0.38 points at 2,000 development training students, so H2 is weaker evidence than H1.",
+   "display_values": [
+    "0.38",
+    "2,000"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "Under the sealed decision rule both hypotheses are supported: the gain grows with training size (H1), and the full feature set loses more of its gain than the compact one (H2).",
+   "display_values": []
+  },
+  {
+   "id": "C10",
+   "text": "The 95% interval half-width of the primary endpoint was 0.07 points, inside the sealed 0.25-point precision floor.",
+   "display_values": [
+    "95",
+    "0.07",
+    "0.25"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "Table 5 of the paper reports 72.94 AUC for Best-LR and 74.65 for Best-LR+ on full EdNet KT3, a gap of 1.71 points, from 5-fold cross-validation over 297,915 students; the released per-fold metrics replay those means over 5 of 5 folds.",
+   "display_values": [
+    "5",
+    "72.94",
+    "74.65",
+    "1.71",
+    "297,915"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "The training sizes of 1,000 and 8,000 students are 0.42% and 3.4% of a full-data training fold of 238,332 students, with one cohort draw and liblinear at C = 1.0, untuned.",
+   "display_values": [
+    "1,000",
+    "8,000",
+    "0.42",
+    "3.4",
+    "238,332",
+    "1.0"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "The intervals cover test-student sampling only, not variation between training draws.",
+   "display_values": []
+  },
+  {
+   "id": "C14",
+   "text": "A separately implemented local validation passed 100 of 100 checks and rejected 8 of 8 planted corruptions for each run; its interval bounds replay the run's own bootstrap draw, so they are not an independent Monte Carlo check.",
+   "display_values": [
+    "100",
+    "8"
+   ]
+  },
+  {
+   "id": "C15",
+   "text": "A clean rerun on the same machine and locked environment matched 51 of 51 compared fields with 0 differences and bit-identical predictions; it shows the run is deterministic, not that it survives a fresh environment build.",
+   "display_values": [
+    "51",
+    "0"
+   ]
+  },
+  {
+   "id": "C16",
+   "text": "The original code has no license, so the features were reimplemented with scikit-learn and were not compared row by row with the released code.",
+   "display_values": []
+  },
+  {
+   "id": "C17",
+   "text": "On a development slice of 2,000 training and 1,000 test students, Best-LR scored 70.46 AUC and Best-LR+ 71.91, a gap of 1.45 points (1.08 to 1.87); that run used code that differs from the sealed code in four places.",
+   "display_values": [
+    "2,000",
+    "1,000",
+    "70.46",
+    "71.91",
+    "1.45",
+    "1.08",
+    "1.87"
+   ]
+  },
+  {
+   "id": "C18",
+   "text": "One run took 2,280.9 seconds, about 38 minutes, on a shared laptop CPU, against about 20 minutes projected.",
+   "display_values": [
+    "2,280.9",
+    "38",
+    "20"
+   ]
+  },
+  {
+   "id": "C19",
+   "text": "Accuracy at the 0.5 threshold was 69.08% for Best-LR and 69.31% for Best-LR+ at 1,000 training students, and 70.19% and 71.10% at 8,000.",
+   "display_values": [
+    "0.5",
+    "69.08",
+    "69.31",
+    "1,000",
+    "70.19",
+    "71.10",
+    "8,000"
+   ]
+  },
+  {
+   "id": "C20",
+   "text": "The 8,000-student gap of 1.53 points is 0.18 points smaller than the paper's 1.71, from a different setup: one split instead of 5 folds, 3.4% of a full training fold, and reimplemented features.",
+   "display_values": [
+    "8,000",
+    "1.53",
+    "0.18",
+    "1.71",
+    "5",
+    "3.4"
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "train-1000",
+   "title": "1,000 training students",
+   "label": "actual local execution",
+   "train_students": "1,000",
+   "models": [
+    {
+     "key": "best_lr",
+     "name": "Best-LR",
+     "auc": "69.85",
+     "claim": "C3",
+     "evidence": "results/extension/main/extension.json#/fits/best_lr@1000/auc"
+    },
+    {
+     "key": "best_lr_plus",
+     "name": "Best-LR+",
+     "auc": "70.57",
+     "claim": "C3",
+     "evidence": "results/extension/main/extension.json#/fits/best_lr_plus@1000/auc"
+    },
+    {
+     "key": "compact_plus",
+     "name": "Compact Best-LR+",
+     "auc": "71.36",
+     "claim": "C7",
+     "evidence": "results/extension/main/extension.json#/fits/compact_plus@1000/auc"
+    }
+   ],
+   "acc": {
+    "best_lr": "69.08",
+    "best_lr_plus": "69.31",
+    "claim": "C19"
+   },
+   "gap_full": {
+    "value": "0.71",
+    "lo": "0.58",
+    "hi": "0.85",
+    "claim": "C2",
+    "evidence": "results/extension/main/extension.json#/endpoints_points/gap_full_small"
+   },
+   "gap_compact": {
+    "value": "1.51",
+    "lo": "1.39",
+    "hi": "1.64",
+    "claim": "C5",
+    "evidence": "results/extension/main/extension.json#/endpoints_points/gap_compact_small"
+   },
+   "discordant": {
+    "value": "78,987",
+    "of": "767,879",
+    "claim": "C4",
+    "evidence": "results/extension/main/extension.json#/discordant_rows"
+   },
+   "test_students": "6,000"
+  },
+  {
+   "id": "train-8000",
+   "title": "8,000 training students",
+   "label": "actual local execution",
+   "train_students": "8,000",
+   "models": [
+    {
+     "key": "best_lr",
+     "name": "Best-LR",
+     "auc": "72.42",
+     "claim": "C3",
+     "evidence": "results/extension/main/extension.json#/fits/best_lr@8000/auc"
+    },
+    {
+     "key": "best_lr_plus",
+     "name": "Best-LR+",
+     "auc": "73.94",
+     "claim": "C3",
+     "evidence": "results/extension/main/extension.json#/fits/best_lr_plus@8000/auc"
+    },
+    {
+     "key": "compact_plus",
+     "name": "Compact Best-LR+",
+     "auc": "73.89",
+     "claim": "C7",
+     "evidence": "results/extension/main/extension.json#/fits/compact_plus@8000/auc"
+    }
+   ],
+   "acc": {
+    "best_lr": "70.19",
+    "best_lr_plus": "71.10",
+    "claim": "C19"
+   },
+   "gap_full": {
+    "value": "1.53",
+    "lo": "1.40",
+    "hi": "1.66",
+    "claim": "C2",
+    "evidence": "results/extension/main/extension.json#/endpoints_points/gap_full_large"
+   },
+   "gap_compact": {
+    "value": "1.48",
+    "lo": "1.34",
+    "hi": "1.61",
+    "claim": "C5",
+    "evidence": "results/extension/main/extension.json#/endpoints_points/gap_compact_large"
+   },
+   "discordant": {
+    "value": "59,886",
+    "of": "767,879",
+    "claim": "C4",
+    "evidence": "results/extension/main/extension.json#/discordant_rows"
+   },
+   "test_students": "6,000"
+  }
+ ],
+ "reruns": {
+  "train-1000": {
+   "train_students": "1,000",
+   "models": [
+    {
+     "key": "best_lr",
+     "name": "Best-LR",
+     "auc": "69.85",
+     "claim": "C3",
+     "evidence": "results/extension/rerun/extension.json#/fits/best_lr@1000/auc"
+    },
+    {
+     "key": "best_lr_plus",
+     "name": "Best-LR+",
+     "auc": "70.57",
+     "claim": "C3",
+     "evidence": "results/extension/rerun/extension.json#/fits/best_lr_plus@1000/auc"
+    },
+    {
+     "key": "compact_plus",
+     "name": "Compact Best-LR+",
+     "auc": "71.36",
+     "claim": "C7",
+     "evidence": "results/extension/rerun/extension.json#/fits/compact_plus@1000/auc"
+    }
+   ],
+   "acc": {
+    "best_lr": "69.08",
+    "best_lr_plus": "69.31",
+    "claim": "C19"
+   },
+   "gap_full": {
+    "value": "0.71",
+    "lo": "0.58",
+    "hi": "0.85",
+    "claim": "C2",
+    "evidence": "results/extension/rerun/extension.json#/endpoints_points/gap_full_small"
+   },
+   "gap_compact": {
+    "value": "1.51",
+    "lo": "1.39",
+    "hi": "1.64",
+    "claim": "C5",
+    "evidence": "results/extension/rerun/extension.json#/endpoints_points/gap_compact_small"
+   },
+   "discordant": {
+    "value": "78,987",
+    "of": "767,879",
+    "claim": "C4",
+    "evidence": "results/extension/rerun/extension.json#/discordant_rows"
+   },
+   "test_students": "6,000"
+  },
+  "train-8000": {
+   "train_students": "8,000",
+   "models": [
+    {
+     "key": "best_lr",
+     "name": "Best-LR",
+     "auc": "72.42",
+     "claim": "C3",
+     "evidence": "results/extension/rerun/extension.json#/fits/best_lr@8000/auc"
+    },
+    {
+     "key": "best_lr_plus",
+     "name": "Best-LR+",
+     "auc": "73.94",
+     "claim": "C3",
+     "evidence": "results/extension/rerun/extension.json#/fits/best_lr_plus@8000/auc"
+    },
+    {
+     "key": "compact_plus",
+     "name": "Compact Best-LR+",
+     "auc": "73.89",
+     "claim": "C7",
+     "evidence": "results/extension/rerun/extension.json#/fits/compact_plus@8000/auc"
+    }
+   ],
+   "acc": {
+    "best_lr": "70.19",
+    "best_lr_plus": "71.10",
+    "claim": "C19"
+   },
+   "gap_full": {
+    "value": "1.53",
+    "lo": "1.40",
+    "hi": "1.66",
+    "claim": "C2",
+    "evidence": "results/extension/rerun/extension.json#/endpoints_points/gap_full_large"
+   },
+   "gap_compact": {
+    "value": "1.48",
+    "lo": "1.34",
+    "hi": "1.61",
+    "claim": "C5",
+    "evidence": "results/extension/rerun/extension.json#/endpoints_points/gap_compact_large"
+   },
+   "discordant": {
+    "value": "59,886",
+    "of": "767,879",
+    "claim": "C4",
+    "evidence": "results/extension/rerun/extension.json#/discordant_rows"
+   },
+   "test_students": "6,000"
+  }
+ },
+ "rerun": {
+  "matched": true,
+  "compared": "51",
+  "differences": "0",
+  "label": "clean rerun",
+  "claim": "C15"
+ },
+ "paper": {
+  "id": "paper",
+  "title": "The paper, full EdNet KT3 (Table 5)",
+  "label": "released-output replay",
+  "folds": "5",
+  "best_lr": "72.94",
+  "best_lr_plus": "74.65",
+  "gap": "1.71",
+  "students": "297,915",
+  "claim": "C11"
+ },
+ "primary": {
+  "value": "0.81",
+  "lo": "0.74",
+  "hi": "0.89",
+  "verdict": "support",
+  "claim": "C1"
+ },
+ "mechanism": {
+  "value": "0.85",
+  "lo": "0.80",
+  "hi": "0.90",
+  "verdict": "support",
+  "claim": "C6"
+ },
+ "labels": {
+  "C1": "actual local execution",
+  "C2": "actual local execution",
+  "C3": "actual local execution",
+  "C4": "actual local execution",
+  "C5": "actual local execution",
+  "C6": "actual local execution",
+  "C7": "actual local execution",
+  "C8": "actual local execution",
+  "C9": "actual local execution",
+  "C10": "actual local execution",
+  "C11": "released-output replay",
+  "C12": "locally frozen",
+  "C13": "locally frozen",
+  "C14": "separately implemented local validation",
+  "C15": "clean rerun",
+  "C16": "unrun",
+  "C17": "actual local execution",
+  "C18": "actual local execution",
+  "C19": "actual local execution",
+  "C20": "actual local execution"
+ },
+ "data_sha256": "08caf280e64611002f3984aa54797b3abf7727b4122233e06c321a3b99f30ed0"
+}

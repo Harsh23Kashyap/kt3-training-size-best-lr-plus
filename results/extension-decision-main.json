@@ -1,0 +1,64 @@
+{
+ "label": "main",
+ "evidence": "actual local execution",
+ "source": "results/extension/main/extension.json",
+ "rule": {
+  "margin_points": 0.25,
+  "discordant_floor": 5000,
+  "tie_bounds": "inclusive",
+  "support": "lower bound > 0 and point >= margin",
+  "tie": "interval inside -margin to +margin",
+  "reversal": "upper bound < 0",
+  "inconclusive": "anything else, or the discordant floor missed"
+ },
+ "discordant_rows": {
+  "1000": 78987,
+  "8000": 59886
+ },
+ "discordant_floor_met": true,
+ "tests": {
+  "H1": {
+   "endpoint": "delta_gap_full",
+   "point_points": 0.8134946807991206,
+   "ci95_points": [
+    0.7449961063859115,
+    0.8884343436336123
+   ],
+   "verdict": "support",
+   "conditions": {
+    "support": true,
+    "tie": false,
+    "reversal": false
+   },
+   "target_met": true
+  },
+  "H2": {
+   "endpoint": "mechanism_contrast",
+   "point_points": 0.8476833977354992,
+   "ci95_points": [
+    0.7980445587498854,
+    0.8972929918599545
+   ],
+   "verdict": "support",
+   "conditions": {
+    "support": true,
+    "tie": false,
+    "reversal": false
+   },
+   "target_met": true
+  }
+ },
+ "paper_ordering_best_lr_plus_above_best_lr": {
+  "1000": true,
+  "8000": true
+ },
+ "h1_flagged": false,
+ "auc_points": {
+  "best_lr@1000": 69.85372891111439,
+  "best_lr_plus@1000": 70.56627717951929,
+  "compact_plus@1000": 71.3637511663066,
+  "best_lr@8000": 72.41840782767139,
+  "best_lr_plus@8000": 73.94445077687541,
+  "compact_plus@8000": 73.89424136592723
+ }
+}

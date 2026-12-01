@@ -1,0 +1,17 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-01T19:52:08+0530",
+ "files": {
+  "PROTOCOL.md": "d9eb460992328f798e1267391dc17986d21fe066aee34405a4feaf2d59b21c59",
+  "environment/pyproject.toml": "9f0f8d43e676257a265b88d63ac3cb95b56f1de47092910ed9ebbbd650fd9b3f",
+  "environment/uv.lock": "09cb79535ad82a19f8a4d50fa98f31ebd4b784a7a2520155ee3379c8c8bb1e8e",
+  "scripts/run_baseline.py": "48559434e9c2590a323596adb9406cba5f3cc5bafca772c1f1d9aa1f6f26750c",
+  "scripts/run_extension.py": "7bef158119ab04bbd1669bf192a60b4f52eb527b00750e5f2320e20b7f9442aa",
+  "scripts/runlib.py": "032d568151c7ab1650ba744642e0cc84e9ced60d56abb1d887d326c3d4b7926d",
+  "scripts/with_receipt.py": "4f3ffeb710e43ded4ee5268b9aeebe841a145dde78f927d759d2bcb6b34ffb97",
+  "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/kt3data.py": "77776c21e2f27144ee0cb0ba03fa18a02ce1adcacf570cb740f4d8d545a30842",
+  "src/kt3model.py": "563f404dfa3af2d046676e4520aee8dd7ee02a410aa255b9079a49ebab346b1f",
+  "tests/test_kt3.py": "4d0b962824e040ff82c22ee8f0df12e78f12e836ab2016d957e144223d24d651"
+ }
+}

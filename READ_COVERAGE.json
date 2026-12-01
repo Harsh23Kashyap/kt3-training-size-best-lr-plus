@@ -1,0 +1,63 @@
+{
+  "paper": {
+    "title": "Assessing the Performance of Online Students - New Data, New Approaches, Improved Accuracy",
+    "version": "arXiv 2109.01753v2 (8 Feb 2022); journal version JEDM 14(1) 1-45, 2022, not read",
+    "url": "https://arxiv.org/abs/2109.01753v2",
+    "pdf_sha256": "12df7988c49bd0d0f37f68d800252b96fc34ddd9c75a5689f695bd42b8e5ebcc"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "3 Datasets: Table 2 only (page 7)",
+    "4.2 Logistic Regression for Student Performance Modeling",
+    "4.4 Features Based on Response Correctness (4.4.1 Smoothed Average Correctness, 4.4.2 Response Patterns)",
+    "5 Experiments (opening paragraph)",
+    "5.1 Evaluation Methodology",
+    "5.3 Integrating Features into Logistic Regression",
+    "6 Results Summary and Discussion",
+    "7 Conclusion (page 32 part)"
+  ],
+  "pages_total": 44,
+  "pages_read": 15,
+  "pages_read_list": [1, 2, 3, 7, 11, 12, 13, 16, 17, 22, 23, 24, 30, 31, 32],
+  "pages_skimmed": 29,
+  "pages_skimmed_list": [4, 5, 6, 8, 9, 10, 14, 15, 18, 19, 20, 21, 25, 26, 27, 28, 29, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44],
+  "figures_total": 17,
+  "figures_note": "7 figures (Figures 1 to 7) and 10 tables (Tables 1 to 10)",
+  "figures_inspected": [
+    "Figure 3 (page 16): response pattern encoding, rendered as an image",
+    "Table 2 (page 7): dataset summary, from text",
+    "Table 5 (page 24): main comparison, rendered as an image and checked against the released per-fold outputs",
+    "Table 6 (page 24): parameter counts, rendered as an image"
+  ],
+  "code": {
+    "repo": "https://github.com/rschmucker/Large-Scale-Knowledge-Tracing",
+    "commit": "c86b338764b4316df55ccd26afe5b11b2f0b8e7e",
+    "license": "none: no LICENSE, LICENSE.md, LICENSE.txt, LICENSE.rst or COPYING file; kept in private/ for reading only",
+    "files_read": [
+      {"path": "README.md", "lines": 83},
+      {"path": "scripts/experiments/ednet_kt3/lr_baselines.sh", "lines": 53},
+      {"path": "scripts/experiments/ednet_kt3/bestlr_plus.sh", "lines": 35},
+      {"path": "src/training/compute_lr.py", "lines": 139},
+      {"path": "src/preprocessing/features/n_gram_feature.py", "lines": 56},
+      {"path": "src/preprocessing/features/average_user_correct.py", "lines": 50},
+      {"path": "config/requirements_cpu.txt", "lines": 11},
+      {"path": "artifacts/lr_baselines/ednet_kt3/s888-{0..4}_i_s_scA_scW_tcA_tcW.json", "lines": 5},
+      {"path": "artifacts/lr_baselines/ednet_kt3/s888-{0..4}_i_icA_TW_icW_TW_n_gram_ppe_rpfa_F_rpfa_R_s_scA_TW_scW_TW_tcA_TW_tcW_TW_user_avg_correct.json", "lines": 5}
+    ]
+  },
+  "excluded": [
+    {"path": "src/training/model_*.py, train_*.py (DKT, SAKT, SAINT, SAINT+)", "reason": "deep baselines are not part of the reproduced Best-LR versus Best-LR+ result"},
+    {"path": "src/preprocessing/features/count_features.py, ppe.py, feature_util.py, src/utils/data_loader.py, src/utils/prepare_parser.py, config/constants.py", "reason": "on the reproduced code path but not read inside the express time box; to be read before the baseline is written"},
+    {"path": "src/preprocessing/features/ (study module, reading, graph, interaction time, lag time, streak)", "reason": "AugmentedLR-only features, outside the reproduced result"},
+    {"path": "paper sections 2, 4.1, 4.3, 5.2, 5.4, 5.5 and the appendix", "reason": "skimmed: related work, AugmentedLR features, single-feature evaluation, specialized models"}
+  ],
+  "open_questions": [
+    "Does the Best-LR+ minus Best-LR AUC gap (1.71 points on full EdNet KT3) hold on a 10,000-student subsample, given the paper's own remark that time-window features need large training sets?",
+    "Which Best-LR+ feature group carries the EdNet KT3 gain? Table 4 (page 21, skimmed) has the single-feature additions.",
+    "What are the released defaults for the response pattern length n on EdNet KT3, the R-PFA decays d_F and d_R, and the PPE parameters c, x, b, m?",
+    "Eq. 7 has a per-student term alpha_s, but the released Best-LR runs use no student one-hot; is the term dropped because test students are unseen?",
+    "The smoothing average rbar for EdNet KT3 is a constant computed over all students, test folds included; does excluding test students change the result?"
+  ]
+}

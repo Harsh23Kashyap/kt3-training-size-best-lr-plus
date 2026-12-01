@@ -1,0 +1,18 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-070-prefs"],
+  "steps": [
+    {"name": "choose 8,000 training students", "actions": [{"click": "input[name=setting][value=train-8000]"}], "expect": [{"text": ["#case-title", "8,000 training students"]}, {"text": ["#case-gap", "1\\.53 \\(1\\.40 to 1\\.66\\)"]}]},
+    {"name": "compare with the paper", "actions": [{"click": "input[name=compare][value=paper]"}], "expect": [{"text": ["#compare-title", "Table 5"]}, {"text": ["#compare", "0\\.18 points smaller"]}]},
+    {"name": "compare with the clean rerun", "actions": [{"click": "input[name=compare][value=rerun]"}], "expect": [{"text": ["#compare", "51 of 51"]}]},
+    {"name": "step through the chart", "actions": [{"click": "#play"}, {"wait": 1900}, {"click": "#pause"}], "expect": [{"text": ["#playstate", "Paused"]}, {"text": ["#step-caption", "Step 2 of 4"]}]},
+    {"name": "open methods and limits", "actions": [{"click": "details:nth-of-type(4) summary"}], "expect": [{"visible": "details:nth-of-type(4) p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}, {"visible": "#step-list"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "Paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}
